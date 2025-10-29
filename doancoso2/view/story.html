@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truyện — TruyenWeb</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- Header -->
+<header class="bg-white text-gray-900 shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+    <a href="index.html" class="text-2xl font-bold text-purple-600">TruyenWeb</a>
+    <div class="flex space-x-6">
+      <a href="index.html" class="font-semibold hover:text-yellow-300">Trang Chủ</a>
+      <a href="search.html" class="font-semibold hover:text-yellow-300">Tìm Truyện</a>
+      <a href="follow.html" class="font-semibold hover:text-yellow-300">Theo Dõi</a>
+      <a href="login.php" class="font-semibold hover:text-yellow-300">Đăng Nhập</a>
+      <a href="register.html" class="font-semibold hover:text-yellow-300">Đăng Ký</a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto p-4">
+
+  <div class="flex flex-col md:flex-row gap-6 mb-6">
+    <!-- Cover -->
+    <div class="w-full md:w-1/4">
+      <img id="cover" src="" alt="Bìa truyện" class="rounded shadow">
+    </div>
+
+    <!-- Info -->
+    <div class="flex-1 space-y-2">
+      <h1 id="title" class="text-3xl font-bold"></h1>
+      <p><span class="font-semibold">Tác giả:</span> <span id="author"></span></p>
+      <p><span class="font-semibold">Tình trạng:</span> <span id="status"></span></p>
+      <p><span class="font-semibold">Lượt thích:</span> <span id="likes"></span></p>
+      <p><span class="font-semibold">Lượt theo dõi:</span> <span id="followCount"></span></p>
+      <p><span class="font-semibold">Lượt xem:</span> <span id="views"></span></p>
+
+      <div id="genres" class="flex flex-wrap gap-2 mt-2"></div>
+
+      <div class="flex gap-2 mt-4">
+        <button id="readBtn" class="bg-green-600 px-3 py-1 rounded hover:bg-green-700">📖 Đọc từ đầu</button>
+        <button id="followBtn" class="bg-pink-600 px-3 py-1 rounded hover:bg-pink-700">❤️ Theo dõi</button>
+        <button id="likeBtn" class="bg-purple-600 px-3 py-1 rounded hover:bg-purple-700">👍 Thích</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Giới thiệu -->
+  <section class="mb-6">
+    <h2 class="text-xl font-semibold mb-2">Giới thiệu</h2>
+    <p id="description" class="text-black-300"></p>
+  </section>
+
+  <!-- Danh sách chương -->
+  <section>
+    <h2 class="text-xl font-semibold mb-2">Danh sách chương</h2>
+    <div id="chapterList" class="max-h-96 overflow-y-auto border border-gray-700 rounded p-2 space-y-1"></div>
+  </section>
+
+</main>
+
+<script src="/template/client/assets/js/data.js"></script>
+<script src="/template/client/assets/js/story_script.js"></script>
+
+</body>
+</html>

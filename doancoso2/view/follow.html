@@ -1,0 +1,73 @@
+<?php
+// PHP logic có thể đặt ở đây.
+// Ví dụ: Kiểm tra nếu người dùng đã đăng nhập, nếu không thì điều hướng sang trang login.php
+/*
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+// Nếu đã đăng nhập, có thể nạp danh sách truyện đang theo dõi từ database
+*/
+?>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theo Dõi — TruyenWeb</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* CSS nhúng để đảm bảo hình ảnh được crop và căn giữa */
+.story-cover-container {
+    height: 256px; /* Chiều cao cố định cho ảnh bìa (h-64 trong Tailwind) */
+}
+.story-cover-container img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+</style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<header class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+    <a href="index.php" class="text-2xl font-bold text-purple-600">TruyenWeb</a>
+    <div class="flex space-x-6">
+      <a href="index.php" class="font-semibold hover:text-yellow-300">Trang Chủ</a>
+      <a href="search.html" class="font-semibold hover:text-yellow-300">Tìm Truyện</a>
+      <a href="follow.html" class="font-semibold text-purple-600 border-b-2 border-purple-600">Theo Dõi</a>
+      <a href="login.php" class="font-semibold hover:text-yellow-300">Đăng Nhập</a>
+      <a href="register.html" class="font-semibold hover:text-yellow-300">Đăng Ký</a>
+    </div>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto mt-6 px-4">
+    <h1 class="text-3xl font-bold mb-6 text-gray-800">📚 Truyện Bạn Theo Dõi</h1>
+
+    <div class="flex flex-col md:flex-row justify-between items-center mb-6 p-4 bg-white rounded shadow-sm">
+        <h2 class="text-xl font-semibold text-purple-600 mb-2 md:mb-0">Danh sách của bạn:</h2>
+<!--         
+        <div class="flex space-x-3">
+            <div class="relative group">
+              <button class="p-2 border rounded bg-gray-50 text-left text-sm hover:bg-gray-100">Cập Nhật</button>
+              <div class="absolute top-full right-0 bg-white shadow-lg rounded mt-1 p-2 transition duration-200 z-50" style="min-width:150px;">
+                <label class="block mb-1 text-sm"><input type="radio" name="updateStatus" value="all" class="mr-2" checked> Tất cả</label>
+                <label class="block mb-1 text-sm"><input type="radio" name="updateStatus" value="new" class="mr-2"> Có chap mới</label>
+                <label class="block mb-1 text-sm"><input type="radio" name="updateStatus" value="old" class="mr-2"> Chưa cập nhật</label>
+              </div>
+            </div>
+
+            <div class="relative group">
+              <button class="p-2 border rounded bg-gray-50 text-left text-sm hover:bg-gray-100">Sắp Xếp</button>
+              <div class="absolute top-full right-0 bg-white shadow-lg rounded mt-1 p-2 transition duration-200 z-50" style="min-width:180px;">
+                <label class="block mb-1 text-sm"><input type="radio" name="sortFollow" value="latestChapter" class="mr-2" checked> Theo chap mới nhất</label>
+                <label class="block mb-1 text-sm"><input type="radio" name="sortFollow" value="lastRead" class="mr-2"> Theo lần đọc cuối</label>
+                <label class="block mb-1 text-sm"><input type="radio" name="sortFollow" value="title" class="mr-2"> Theo tên (A-Z)</label>
+              </div>
+            </div>
+        </div> -->
+    </div>
+    
+    <div id="followStoriesContainer" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition duration-3
